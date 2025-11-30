@@ -13,6 +13,7 @@ function runevents() {
     form.addEventListener('submit', addTodo);
     document.addEventListener('DOMContentLoaded',pageLoaded);
     cardBody2.addEventListener('click',removeTodo);
+    cardBody2.addEventListener('click',CheckTodo);
     clearbutton.addEventListener('click',removeAllTodos);
     filterButton.addEventListener('keyup',filter);
 }
@@ -56,10 +57,15 @@ function checkTodosFromStorage() {
 }
 
 function addTodoToUI(todo) {
+    const checkbox = document.createElement('input')
+    checkbox.type='checkbox'
+    checkbox.id = 'checkbox'
 
     const li = document.createElement('li');
     li.className = 'list-group-item d-flex justify-content-between';
-    li.textContent = todo
+
+    const p = document.createElement('p')
+    p.textContent = todo
 
     const a = document.createElement('a');
     a.href = '#'
@@ -69,8 +75,11 @@ function addTodoToUI(todo) {
     i.className = 'fa fa-remove';
 
     a.appendChild(i);
+    li.appendChild(checkbox)
+    li.appendChild(p)
     li.appendChild(a);
     ul.appendChild(li);
+
 }
 
 function showAlert(type,message) {
@@ -134,5 +143,19 @@ function filter(e) {
     }
     else {
         showAlert('warning','There must be at least 1 Todo to filter.');
+    }
+}
+
+
+function CheckTodo(e) {
+    const ptag = checkbox.parentElement.querySelector("p")
+    if (e.target.id == 'checkbox') {
+       if (checkbox.checked) {
+        const ptag = checkbox.parentElement.querySelector("p")
+        ptag.style = "text-decoration-line: line-through;"
+       }
+       else {
+        ptag.style = ""
+       }
     }
 }
